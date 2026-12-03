@@ -10,11 +10,19 @@ execute:
   echo: true
 ---
 
+
 ```{r}
 #| label: load-data
 #| include: false
 library(ggplot2)
 library(ggrain)
+
+###JK: Use project-relative CSV paths. ###
+# Replace the two personal /Users/srb/... reads with:
+# h1Data <- read.csv("data/processed_data/h1.csv")
+# h2Data <- read.csv("data/processed_data/h2.csv")
+# These paths work with this QMD in the project folder. The current personal paths stop Render on another computer.
+###  End of comment ###
 
 #h1Data <- read.csv("~/data/processed_data/h1.csv")
 # For me to switch to when my working directory is weird:
@@ -59,6 +67,10 @@ by(h1Data$Love_would_you_marry_1, h1Data$percMoral, summary)
 #| fig-cap: "Inherent Morality of Infidelity's influence on Willingness to Marry"
 #| fig-width: 8
 #| fig-height: 5
+
+###JK: Use your corrected H1 scatterplot in the Quarto report too. ###
+# Both H1 variables are continuous. Reuse the scatterplot from your revised visualization script so the report shows their relationship on the original numerical scales.
+###  End of comment ###
 
 h1Rain <- ggplot(data=h1Data,
                 aes(x= factor(percMoral),
